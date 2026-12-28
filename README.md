@@ -80,3 +80,7 @@ Interactive API documentation is at `/docs` while the app runs.
 - There is no sign-in, so everyone using a running copy shares the same documents. Run it locally or behind your own access control.
 - Scanned PDFs without a text layer are not supported.
 - Conversations are kept in memory and end when the server restarts.
+
+## License
+
+[MIT](LICENSE)
