@@ -1,0 +1,9 @@
+Send your secret key in the Authorization header of every request. Keys that begin with test_ never move real money. Never put a secret key in a mobile app or a web page.
+Each key may send 100 requests per second. When you exceed this, the service answers with status 429 and a Retry-After header that tells you how many seconds to wait.
+Add an Idempotency-Key header when you create a payment. If the connection drops, repeat the request with the same key, and the customer is charged only once. Keys are remembered for 24 hours.
+Amounts are whole numbers in the smallest unit of the currency, so 10.50 dollars is sent as 1050. Decimals are rejected with status 400.
+We notify your server about events by webhook. Check the Signature header with your signing secret before you trust the message. Failed deliveries are retried eight times over two days.
+Refunds can be full or partial, up to 180 days after the payment. The money reaches the customer in five to ten business days. The original fee is not returned.
+Lists return 25 entries at a time. Pass the next_cursor value from the reply to fetch the following page. The cursor expires after one hour.
+A payment is pending, succeeded or failed. A pending bank transfer can take three business days to settle. Do not ship goods before it has succeeded.
+Version 2 of the interface will be switched off on 30 June. Version 3 replaces the source field with payment_method.
